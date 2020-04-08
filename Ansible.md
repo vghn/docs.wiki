@@ -20,3 +20,53 @@ Python
 ```sh
 python3 -m pip install --user --upgrade ansible
 ```
+
+## Provision Ansible on node
+
+```sh
+# become root
+ansible-playbook -u vlad --ask-pass --ask-become-pass playbooks/ansible.yml --limit mynode
+# with ssh library
+ansible-playbook -c paramiko -u vlad --ask-pass --ask-become-pass playbooks/ansible.yml --limit mynode
+# with private key
+ansible-playbook -u myuser --private-key key_rsa playbooks/ansible.yml --limit mynode
+```
+
+## Install / Update Galaxy Roles
+
+```sh
+ansible-galaxy install --force --role-file requirements.yml
+```
+
+## Run Ansible with default settings
+
+```sh
+ansible-playbook site.yml
+```
+
+## Edit Vault encrypted files
+
+<https://docs.ansible.com/ansible/latest/user_guide/vault.html>
+
+```sh
+# Add `vault_password_file = ./ansible_vault_pwd` to ansible.cfg and create `ansible_vault_pwd` containing the password
+ansible-vault edit group_vars/all/vault
+```
+
+## Misc
+
+```sh
+# Ping hosts
+ansible all -m ping
+
+# Gather facts
+ansible all -m setup
+ansible all -m setup -a 'filter=ansible_*_mb' --limit vbs
+
+# Run ad-hoc commands on hosts
+# Where `all` is the group,`-b` is become sudo, `uptime` is the command)
+ansible all -b -a uptime
+
+# Run locally
+ansible-playbook --connection=local site.yml
+```
