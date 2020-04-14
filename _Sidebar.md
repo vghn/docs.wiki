@@ -1,4 +1,4 @@
-# CONTENT
+# DOCs
 
 * [Home](./Home)
 * [Ansible](./Ansible)
