@@ -192,7 +192,7 @@ Notify Slack Hook: `./notify.sh 'la gara'`
 
 ```sh
 #!/usr/bin/env sh
-/usr/bin/curl -X POST -H 'Content-type: application/json' --data "{\"text\":\"${1:-}\"}" 'https://hooks.slack.com/services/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'
+/usr/bin/curl -X POST -H 'Content-type: application/json' --data "{\"text\":\"${1:-}\"}" 'https://hooks.slack.com/services/aaa/bbb/ccc'
 ```
 
 ## 1.15. Misc
