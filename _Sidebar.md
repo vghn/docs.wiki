@@ -6,3 +6,4 @@
 * [Docker](./Docker)
 * [GPG](./GPG)
 * [Puppet](./Puppet)
+* [Vault](./Vault)
