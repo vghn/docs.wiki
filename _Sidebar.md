@@ -2,4 +2,4 @@
 * [Home](Home)
 * [Ansible](Ansible)
 * [AWS](AWS)
-* [BASH](/BASH)
+* [BASH](./BASH)
