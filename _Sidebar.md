@@ -1,5 +1,5 @@
 ### CONTENT
-* [Home](Home)
-* [Ansible](Ansible)
-* [AWS](AWS)
+* [Home](./Home)
+* [Ansible](./Ansible)
+* [AWS](./AWS)
 * [BASH](./BASH)
