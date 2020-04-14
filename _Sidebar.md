@@ -4,3 +4,4 @@
 * [AWS](./AWS)
 * [BASH](./BASH)
 * [Docker](./Docker)
+* [GPG](./GPG)
