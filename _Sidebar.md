@@ -5,3 +5,4 @@
 * [BASH](./BASH)
 * [Docker](./Docker)
 * [GPG](./GPG)
+* [Puppet](./Puppet)
