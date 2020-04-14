@@ -1,4 +1,4 @@
-```
+```sh
 #!/usr/bin/env bash
 
 # Bash strict mode
