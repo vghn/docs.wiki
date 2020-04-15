@@ -28,6 +28,18 @@ vault write auth/github/map/teams/core value=admin
 vault login -method=github token="MY_TOKEN"
 ```
 
+## Token with attached policy
+
+```sh
+vault policy-write snapshot <<EOF
+path "sys/storage/raft/snapshot" {
+  capabilities = ["read"]
+}
+EOF
+
+vault token create -policy=snapshot
+```
+
 ## AppRole (TLDR)
 
 ```sh
