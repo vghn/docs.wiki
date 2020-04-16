@@ -188,7 +188,7 @@ vault list auth/approle/role
 # Role info
 vault read auth/approle/role/ci_ansible
 # Add/Update role policies
-vault write auth/approle/role/ci_terraform policies=aws,terraform
+vault write auth/approle/role/ci_terraform token_ttl=1h token_max_ttl=24h policies=aws,terraform
 # Get Role ID
 vault read auth/approle/role/amis/role-id
 # Get Secret ID
