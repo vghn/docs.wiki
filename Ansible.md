@@ -35,7 +35,7 @@ ansible-playbook -u myuser --private-key key_rsa playbooks/ansible.yml --limit m
 ## Install / Update Galaxy Roles
 
 ```sh
-ansible-galaxy install --force --role-file requirements.yml
+ansible-galaxy install --force --role-file roles/requirements.yml
 ```
 
 ## Run Ansible with default settings
