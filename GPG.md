@@ -1,3 +1,32 @@
+# GPG
+
+## Encrypt files
+
+```sh
+# Encrypt sensitive file with passphrase
+gpg --symmetric --passphrase "$ENCRYPT_KEY" --quiet --batch --yes --cipher-algo AES256 --s2k-digest-algo SHA512 --output .env.gpg .env
+
+# Create BASE64 encoded string of the passphrase
+echo "MyVeryStrongPassphrase" | base64
+
+# Encrypt sensitive file with a BASE64 encoded passphrase
+gpg --symmetric --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch --yes --cipher-algo AES256 --s2k-digest-algo SHA512 --output .env.gpg .env
+
+# Encrypt multiple sensitive files
+tar cz ansible_rsa ansible_vault_pwd | gpg --symmetric --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch --yes --cipher-algo AES256 --s2k-digest-algo SHA512 --output encrypted.tgz.gpg
+```
+
+```sh
+# Decrypt file with passphrase
+gpg --decrypt --passphrase "$ENCRYPT_KEY" --quiet --batch --yes --output .env .env.gpg
+
+# Decrypt file with a BASE64 encoded passphrase (saving to disk)
+gpg --decrypt --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch --yes --output .env .env.gpg
+
+# Decrypt file with a BASE64 encoded passphrase (pipe to source directly)
+. <( gpg --decrypt --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch --yes .env.gpg ) 2>/dev/null || true
+```
+
 ## New workflow
 
 Set-up working GPG home

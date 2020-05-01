@@ -1,3 +1,5 @@
+# Ansible
+
 ## Install
 
 Ubuntu
@@ -69,4 +71,5 @@ ansible all -b -a uptime
 
 # Run locally
 ansible-playbook --connection=local site.yml
+ansible-playbook --connection=local --inventory localhost, site.yml
 ```

@@ -1,3 +1,5 @@
+# Docker
+
 ## Swarm
 
 Initialize swarm
@@ -77,7 +79,7 @@ docker inspect <container>
 docker logs <container>
 ```
 
-### Multi ARCH builds
+## Multi ARCH builds
 
 ```sh
 # Thanks to https://community.arm.com/developer/tools-software/tools/b/tools-software-ides-blog/posts/getting-started-with-docker-for-arm-on-linux
@@ -89,4 +91,17 @@ docker run --rm --privileged docker/binfmt:a7996909642ee92942dcd6cff44b9b95f08da
 docker buildx create --name multi_arch_builder --use
 docker buildx build --rm --pull --push --platform linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8 -t vladgh/minidlna:latest -t vladgh/minidlna:0 -t vladgh/minidlna:0.3 -t vladgh/minidlna:0.3.10 .
 docker buildx rm multi_arch_builder
+```
+
+## Docker Base images
+
+```sh
+# Replicate hooks
+for dir in */ ; do if [[ -d "$dir" && "$dir" != 'hooks/' ]]; then cp -fr hooks "$dir"; fi ; done
+```
+
+## Run in Windows
+
+```powershell
+docker run --rm -it -v $env:userprofile/Dropbox/Projects/terraform:/terraform -v $env:userprofile/.aws:/root/.aws -w /terraform hashicorp/terraform plan
 ```

@@ -1,3 +1,5 @@
+# AWS
+
 ## Systems Manager Parameter Store
 
 ```sh
@@ -15,4 +17,18 @@ alias dynamodump='docker run --rm -it -v /tmp/dump:/dump bchew/dynamodump dynamo
 
 dynamodump -m backup -s tableName -r us-east-1 --accessKey xxx --secretKey xxx
 dynamodump -m restore -s tableName -r us-east-1 --accessKey yyy --secretKey yyy --dataOnly
+```
+
+## AMIs
+
+AMI cleaner
+
+```sh
+AWS_PROFILE=orion amicleaner --mapping-key name --mapping-values Prometheus --force-delete --full-report --keep-previous 1 --check-orphans
+```
+
+Use Packer inside a container in Windows
+
+```powershell
+docker run --rm -it -v ${PWD}/Dropbox/Projects/amis:/amis -v ${PWD}/Dropbox/Projects/.secrets/.aws:/root/.aws -w /amis hashicorp/packer build packer/vault.json
 ```

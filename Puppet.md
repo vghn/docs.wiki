@@ -1,3 +1,5 @@
+# Puppet
+
 ## 1.1. Control Repo
 
 ```sh
