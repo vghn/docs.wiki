@@ -73,6 +73,14 @@ ssh-copy-id -i ~/.ssh/deploy_rsa.pub user@ssh.example.com
 sudo mkdir -p /Volumes/VNuc
 sudo chown vlad:staff /Volumes/VNuc
 sshfs -o volname=VNuc vnuc: /Volumes/VNuc
+
+# Function to mount volume unless it's already mounted
+vdev_fs(){
+  if ! mount | grep -q 'vdev: on /Users/vlad/VDev' >/dev/null; then
+    sshfs -o volname=VDev vdev: /Users/vlad/VDev
+    cd /Users/vlad/VDev/projects
+  fi
+}
 ```
 
 ## Slack
