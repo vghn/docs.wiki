@@ -82,6 +82,7 @@ docker logs <container>
 ## Multi ARCH builds
 
 ```sh
+# Uses https://github.com/docker/buildx/
 # Thanks to https://community.arm.com/developer/tools-software/tools/b/tools-software-ides-blog/posts/getting-started-with-docker-for-arm-on-linux
 export DOCKER_CLI_EXPERIMENTAL=enabled
 
