@@ -73,3 +73,18 @@ ansible all -b -a uptime
 ansible-playbook --connection=local site.yml
 ansible-playbook --connection=local --inventory localhost, site.yml
 ```
+
+## Testing
+
+```sh
+# Create role skeleton
+molecule init role myrole
+
+# Test and destroy at the end
+molecule test
+
+# Test individual steps
+molecule converge  # Just stop after executing the playbook
+molecule login  # Login into the running test instance
+molecule destroy  # Destroy everything at the end
+```
