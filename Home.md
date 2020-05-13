@@ -2,7 +2,7 @@
 
 ## Dependencies
 
-# https://github.com/lilydjwg/nvchecker
+https://github.com/lilydjwg/nvchecker
 
 ```sh
 # Install
