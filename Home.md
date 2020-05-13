@@ -2,9 +2,9 @@
 
 ## Dependencies
 
-```sh
 # https://github.com/lilydjwg/nvchecker
 
+```sh
 # Install
 sudo apt install libcurl4-openssl-dev libssl-dev
 python3 -m pip install --user --upgrade nvchecker
