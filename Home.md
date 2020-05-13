@@ -1,4 +1,4 @@
-# Vlad's DOCs Wiki
+# Vlad's Wiki
 
 ## Dependencies
 
