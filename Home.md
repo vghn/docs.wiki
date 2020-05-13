@@ -3,7 +3,19 @@
 ## Dependencies
 
 ```sh
-NVCHECKER_GITHUB_TOKEN=$GITHUB_TOKEN nvchecker source.ini && NVCHECKER_GITHUB_TOKEN=$GITHUB_TOKEN nvcmp source.ini
+# https://github.com/lilydjwg/nvchecker
+
+# Install
+sudo apt install libcurl4-openssl-dev libssl-dev
+python3 -m pip install --user --upgrade nvchecker
+
+# Check versions && compare
+NVCHECKER_GITHUB_TOKEN=$GITHUB_TOKEN nvchecker source.ini
+NVCHECKER_GITHUB_TOKEN=$GITHUB_TOKEN nvcmp source.ini
+
+# Write old versions
+NVCHECKER_GITHUB_TOKEN=$GITHUB_TOKEN nvtake --all source.ini
+NVCHECKER_GITHUB_TOKEN=$GITHUB_TOKEN nvtake source.ini prometheus
 ```
 
 ## Git
