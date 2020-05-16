@@ -1,5 +1,26 @@
 # BASH
 
+## Guidelines
+
+- Respect the style described at <http://wiki.bash-hackers.org/scripting/style>
+- Use [ShellCheck](http://www.shellcheck.net/about.html) to verify your code
+- Keep scripts under 100 lines
+- Each function should be prefixed with the name of the project and script: `vgs_{script_name}_{function_name}`
+  EX: `vgs_aws_install_cli()` (where aws.sh is the filename)
+- If the script exports a variable it should be prefixed with the name of the script, all in capital letters with underscores.
+  EX: `VGS_MY_VARIABLE`; KEEP THESE TO A MINIMUM!
+- Each function should be documented in this format
+
+```sh
+# NAME: name_of_function
+# DESCRIPTION: A description of what it does
+# USAGE: name_of_function {param1} {param2}
+# PARAMETERS:
+#   1) describe each parameter (if any)
+```
+
+## Examples
+
 ```sh
 #!/usr/bin/env bash
 
@@ -10,6 +31,13 @@ IFS=$'\n\t'
 # DEFAULTS
 # The path to the source files
 export DUPLICACY_REPOSITORY_PATH="${DUPLICACY_REPOSITORY_PATH:-$HOME}"
+
+# Use sudo if we are not already root
+use_sudo(){
+  SUDO=sudo
+  if [[ "$(id -u)" == 0 ]]; then SUDO= ; fi
+  $SUDO chown root:root ${TMP_BIN}
+}
 
 # Load .env file
 load_dotenv(){
