@@ -46,7 +46,7 @@ ansible-galaxy install --force --role-file requirements.yml
 ansible-playbook site.yml
 ```
 
-## Edit Vault encrypted files
+## Use Ansible's Vault
 
 <https://docs.ansible.com/ansible/latest/user_guide/vault.html>
 
@@ -55,6 +55,23 @@ ansible-playbook site.yml
 ansible-vault create group_vars/all/vault.yml
 ansible-vault edit group_vars/all/vault.yml
 EDITOR='code --wait' ansible-vault edit group_vars/all/vault.yml
+```
+
+## Use Hashicorp's Vault
+
+<https://docs.ansible.com/ansible/latest/plugins/lookup/hashi_vault.html>
+
+```sh
+pip install upgrade hvac
+
+export VAULT_ADDR=https://vault.ghn.me:8200
+export VAULT_TOKEN=xxxxx
+```
+
+```yml
+# For V2, it needs `data` after storage name, and `:data` at the end
+- debug:
+    msg: "{{ lookup('hashi_vault', 'secret=vgh/data/ansible/logzio:data')['token']}}"
 ```
 
 ## Misc
