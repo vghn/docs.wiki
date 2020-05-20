@@ -47,22 +47,6 @@ vagrant box update --box ubuntu/bionic64
 vagrant box prune
 ```
 
-## Samba
-
-```sh
-sudo groupadd sambashare
-sudo usermod -aG sambashare cosmin
-sudo useradd --system --shell /bin/false --groups sambashare USERNAME
-sudo passwd USERNAME
-sudo smbpasswd -a USERNAME
-sudo chown -R cosmin:sambashare /data/{docs,clients,pictures,tshirts,videos}
-sudo find /data/{docs,clients,pictures,tshirts,videos} -type d -exec chmod 0775 {} \;
-sudo find /data/{docs,clients,pictures,tshirts,videos} -type f -exec chmod 0664 {} \;
-sudo systemctl restart smbd.service nmbd.service
-```
-
-Change samba password with: `sudo smbpasswd -U myUser`
-
 ## SSH
 
 ```sh

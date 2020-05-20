@@ -25,7 +25,7 @@
 #!/usr/bin/env bash
 
 # Bash strict mode
-set -euo pipefail
+set -o nounset -o pipefail -o errexit
 IFS=$'\n\t'
 
 # DEFAULTS
