@@ -54,6 +54,8 @@ ansible-playbook site.yml
 # Add `vault_password_file = ./vault_pwd` to ansible.cfg and create the `vault_pwd` file which contains the password
 ansible-vault create group_vars/all/vault.yml
 ansible-vault edit group_vars/all/vault.yml
+# Use VSCode
+EDITOR='code --wait' ansible-vault create group_vars/all/vault.yml
 EDITOR='code --wait' ansible-vault edit group_vars/all/vault.yml
 ```
 
