@@ -63,3 +63,4 @@ sudo cryptsetup benchmark
 - <https://devopspoints.com/ubuntu-server-18-04-encrypting-and-decrypting-disks-with-luks.html>
 - <https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption>
 - <https://www.erianna.com/adding-an-secondary-encrypted-drive-with-lvm-to-ubuntu-linux/>
+- <https://www.cyberciti.biz/security/howto-linux-hard-disk-encryption-with-luks-cryptsetup-command/>
