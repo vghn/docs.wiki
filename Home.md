@@ -29,22 +29,17 @@ github-label-sync --dry-run --access-token "$GITHUB_TOKEN" --labels github-label
 for branch in $(git-show-merged-branches); do git delete-branch ${branch}; done
 ```
 
-## Vagrant
+## RSync
 
 ```sh
-# Show all vagrant VMs
-vagrant global-status
-
-# List outdated vagrant images
-vagrant box outdated --global
-
-# Update single box
-vagrant box update --box ubuntu/trusty64
-vagrant box update --box ubuntu/xenial64
-vagrant box update --box ubuntu/bionic64
-
-# Prune outdated
-vagrant box prune
+# Simple local
+rsync -avhP --exclude="/lost+found" --exclude="._*" --exclude=".DS_Store" /source remote:/dest
+# Simple delete destination
+rsync -avhP --delete /source remote:/dest
+# Compress for network transimission
+rsync -avhPzc /source remote:/dest
+# Use sudo
+rsync -avhPzc --rsync-path="sudo rsync" /source remote:/dest
 ```
 
 ## SSH
@@ -86,6 +81,24 @@ Notify Slack Hook: `./notify.sh 'la gara'`
 ```sh
 #!/usr/bin/env sh
 /usr/bin/curl -X POST -H 'Content-type: application/json' --data "{\"text\":\"${1:-}\"}" 'https://hooks.slack.com/services/aaa/bbb/ccc'
+```
+
+## Vagrant
+
+```sh
+# Show all vagrant VMs
+vagrant global-status
+
+# List outdated vagrant images
+vagrant box outdated --global
+
+# Update single box
+vagrant box update --box ubuntu/trusty64
+vagrant box update --box ubuntu/xenial64
+vagrant box update --box ubuntu/bionic64
+
+# Prune outdated
+vagrant box prune
 ```
 
 ## Misc
