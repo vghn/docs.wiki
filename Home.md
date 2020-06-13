@@ -45,7 +45,7 @@ rsync -avhPzc /source remote:/dest
 rsync -avhPzc --rsync-path="sudo rsync" /source remote:/dest
 
 # Fast copy
-rsync -vhP --size-only /source /dest
+rsync -vhP --size-only /source remote:/dest
 ```
 
 ## SSH
