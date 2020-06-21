@@ -40,7 +40,7 @@ rsync -rvhP --size-only --exclude="/lost+found" --exclude="._*" --exclude=".DS_S
 # Simple delete destination
 rsync -avhP --delete /source remote:/dest
 
-# Compress for network transimission
+# Compress for network transmission
 rsync -avhPzc /source remote:/dest
 
 # Use sudo
