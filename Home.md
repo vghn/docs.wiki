@@ -121,3 +121,4 @@ vagrant box prune
 - UMask directory: `sudo chmod g+s /opt/vega && sudo setfacl -R -m default:u::rwx -m default:g::rwx -m u::rwx -m g::rwx -m o::rx /opt/vega`
 - Extend partition `sudo fdisk -l; sudo growpart /dev/sda 1; sudo resize2fs /dev/sda1`
 - Extend LVM partition `sudo fdisk -l; sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv; sudo resize2fs /dev/ubuntu-vg/ubuntu-lv`
+- Remove Mac generated files: `sudo find . \( -name '._*' -o -name '.DS_Store' \) -type f -delete`
