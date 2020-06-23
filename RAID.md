@@ -8,14 +8,14 @@ sudo fdisk -l
 # OR
 sudo lsblk
 
-# Install CentOS packages
-sudo yum update -y && sudo yum install -y lvm2 mdadm
-
 # Install Ubuntu Packages
 sudo apt-get update && sudo apt-get -y install lvm2 mdadm
 
+# Install CentOS packages
+sudo yum update -y && sudo yum install -y lvm2 mdadm
+
 # Check block details
-sudo mdadm -E /dev/sd[a-i]1 # or /dev/sd[acde]1
+sudo mdadm --examine /dev/sd[a-i]1 # or /dev/sd[acde]1
 
 # Create RAID partition on each disk
 sudo fdisk /dev/sdb
@@ -45,12 +45,12 @@ sudo sysctl dev.raid.speed_limit_min # Check value (default is 1000)
 sudo sysctl -w dev.raid.speed_limit_min=1000000 # Temporary change value
 sudo sysctl -w dev.raid.speed_limit_min=1000 # Restore value
 
-# Update mdadm config on CentOS
-sudo mdadm --detail --scan --verbose | sudo tee -a /etc/mdadm.conf
-
 # Update mdadm config on Ubuntu
 sudo mdadm --examine --scan | sudo tee -a /etc/mdadm/mdadm.conf
 # Ensure owner: CREATE owner=myUserName group=myGroupName mode=0660 auto=yes
+
+# Update mdadm config on CentOS
+sudo mdadm --detail --scan --verbose | sudo tee -a /etc/mdadm.conf
 
 # Create LVM Physical Volume (check with pvdisplay)
 sudo pvcreate /dev/md0
