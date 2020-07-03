@@ -7,7 +7,7 @@
 sudo fdisk -l
 
 # Install packages
-sudo pt-get -qy install lvm2
+sudo apt-get -qy install lvm2
 
 # Initialize disk
 sudo pvcreate /dev/sdb
