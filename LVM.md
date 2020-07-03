@@ -63,4 +63,5 @@ sudo mount /dev/data/webdata /srv
 
 ## References
 
-- <https://help.ubuntu.com/11.04/serverguide/C/advanced-installation.html>
+- <https://ubuntu.com/server/docs/installation-advanced>
+- <https://help.ubuntu.com/community/Installation#lvm>
