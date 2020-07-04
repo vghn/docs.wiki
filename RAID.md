@@ -71,6 +71,7 @@ sudo mount -a
 
 ## References
 
+- <https://wiki.archlinux.org/index.php/LVM_on_software_RAID>
 - <http://www.ducea.com/2009/03/08/mdadm-cheat-sheet>
 - <https://www.linuxhelp.com/how-to-configure-raid5-in-centos-7>
 - <https://www.howtoforge.com/how-to-configure-software-raid-to-send-an-email-when-something-is-wrong-with-raid>
