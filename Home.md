@@ -33,18 +33,18 @@ for branch in $(git-show-merged-branches); do git delete-branch ${branch}; done
 
 ```sh
 # Simple local (preserve permissions)
-rsync -avhP --exclude="/lost+found" --exclude="._*" --exclude=".DS_Store" /source remote:/dest
+rsync -avh --progress --exclude="/lost+found" --exclude="._*" --exclude=".DS_Store" /source remote:/dest
 # Fast copy
-rsync -rvhP --size-only --exclude="/lost+found" --exclude="._*" --exclude=".DS_Store" /source remote:/dest
+rsync -rvh --progress --size-only --exclude="/lost+found" --exclude="._*" --exclude=".DS_Store" /source remote:/dest
 
 # Simple delete destination
-rsync -avhP --delete /source remote:/dest
+rsync -avh --progress --delete /source remote:/dest
 
 # Compress for network transmission
-rsync -avhPzc /source remote:/dest
+rsync -azcvh --progress /source remote:/dest
 
 # Use sudo
-rsync -avhPzc --rsync-path="sudo rsync" /source remote:/dest
+rsync -azcvh --progress --rsync-path="sudo rsync" /source remote:/dest
 ```
 
 ## SSH
