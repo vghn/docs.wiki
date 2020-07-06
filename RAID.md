@@ -46,6 +46,8 @@ sudo sysctl -w dev.raid.speed_limit_min=1000000 # Temporary change value
 sudo sysctl -w dev.raid.speed_limit_min=1000 # Restore value
 
 # Update mdadm config on Ubuntu
+sudo bash /usr/share/mdadm/mkconf | sudo tee /etc/mdadm/mdadm.conf
+# Or 
 sudo mdadm --examine --scan | sudo tee -a /etc/mdadm/mdadm.conf
 # Ensure owner: CREATE owner=myUserName group=myGroupName mode=0660 auto=yes
 
