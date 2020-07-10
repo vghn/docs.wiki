@@ -29,7 +29,7 @@ python3 -m pip install --user --upgrade ansible
 # become root
 # become root
 ansible-playbook -u ubuntu --ask-pass --ask-become-pass site.yml --limit mynode
-ansible-playbook -u vlad --ask-pass --ask-become-pass playbooks/ansible.yml --limit mynode
+ansible-playbook -u ubuntu --ask-pass --ask-become-pass playbooks/ansible.yml --limit mynode
 # with ssh library
 ansible-playbook -c paramiko -u vlad --ask-pass --ask-become-pass playbooks/ansible.yml --limit mynode
 # with private key
