@@ -9,7 +9,6 @@
 * [LUKS](./LUKS)
 * [LVM](./LVM)
 * [NFS](./NFS)
-* [Permissions](./Permissions)
 * [Puppet](./Puppet)
 * [RAID](./RAID)
 * [Samba](./Samba)
