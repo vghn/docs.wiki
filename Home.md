@@ -34,11 +34,12 @@ for branch in $(git-show-merged-branches); do git delete-branch ${branch}; done
 ```sh
 # Simple local (preserve permissions)
 rsync -avh --progress --exclude="/lost+found" --exclude="._*" --exclude=".DS_Store" /source remote:/dest
+
 # Fast copy
 rsync -rvh --progress --size-only --exclude="/lost+found" --exclude="._*" --exclude=".DS_Store" /source remote:/dest
 
-# Simple delete destination
-rsync -avh --progress --delete /source remote:/dest
+# Simple delete destination (`--delete` removes the files before the transfer)
+rsync -avh --progress --delete-after /source remote:/dest
 
 # Compress for network transmission
 rsync -azcvh --progress /source remote:/dest
