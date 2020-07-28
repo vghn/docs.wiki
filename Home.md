@@ -107,6 +107,19 @@ Notify Slack Hook: `./notify.sh 'la gara'`
 /usr/bin/curl -X POST -H 'Content-type: application/json' --data "{\"text\":\"${1:-}\"}" 'https://hooks.slack.com/services/aaa/bbb/ccc'
 ```
 
+## Disk benchmark
+
+```sh
+# Synchronous 4K write results
+fio --name=random-write --ioengine=sync --iodepth=4 --rw=randwrite --bs=4k --direct=0 --size=256m --numjobs=16 --end_fsync=1
+# Asynchronous 4K write results
+fio --name=random-write --ioengine=libaio --iodepth=4 --rw=randwrite --bs=4k --direct=0 --size=256m --numjobs=16 --end_fsync=1
+# Synchronous 512K write results
+fio --name=random-write --ioengine=sync --iodepth=4 --rw=randwrite --bs=512k --direct=0 --size=256m --numjobs=16 --end_fsync=1
+# Asynchronous 512K write results
+fio --name=random-write --ioengine=libaio --iodepth=4 --rw=randwrite --bs=512k --direct=0 --size=256m --numjobs=16 --end_fsync=1
+```
+
 ## Vagrant
 
 ```sh
