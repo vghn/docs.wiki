@@ -22,6 +22,7 @@ Python
 ```sh
 sudo apt install python3-pip
 python3 -m pip install --user --upgrade ansible
+export PATH="${PATH}:~/.local/bin"
 ```
 
 ## Provision Ansible on node
