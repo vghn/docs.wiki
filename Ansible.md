@@ -20,7 +20,7 @@ sudo yum install -y ansible
 Python
 
 ```sh
-sudo apt install python3-pip
+sudo apt install python3-pip sshpass
 python3 -m pip install --user --upgrade ansible
 export PATH="${PATH}:~/.local/bin"
 ```
