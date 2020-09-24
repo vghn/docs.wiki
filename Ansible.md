@@ -5,23 +5,11 @@
 Ubuntu
 
 ```sh
-sudo apt update && sudo apt install -y software-properties-common
-sudo apt-add-repository -y --update ppa:ansible/ansible
-sudo apt-get install -y ansible
-```
-
-CentOS
-
-```sh
-sudo yum install -y epel-release
-sudo yum install -y ansible
-```
-
-Python
-
-```sh
+# Make sure pip is installed (sshpass is needed for --ask-pass)
 sudo apt install python3-pip sshpass
+# Install Ansible as user
 python3 -m pip install --user --upgrade ansible
+# Set PATH to include user's private bin
 export PATH="${PATH}:~/.local/bin"
 ```
 
