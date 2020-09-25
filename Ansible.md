@@ -55,7 +55,8 @@ EDITOR='code --wait' ansible-vault edit group_vars/all/vault.yml
 <https://docs.ansible.com/ansible/latest/plugins/lookup/hashi_vault.html>
 
 ```sh
-pip install upgrade hvac
+# Install libraries
+python3 -m pip install --user --upgrade hvac
 
 export VAULT_ADDR=https://vault.ghn.me:8200
 export VAULT_TOKEN=xxxxx
@@ -89,6 +90,9 @@ ansible-playbook --connection=local --inventory localhost, site.yml
 ## Testing
 
 ```sh
+# Install molecule
+python3 -m pip install --user  --upgrade "molecule[lint]"
+
 # Create role skeleton
 molecule init role myrole
 
@@ -97,6 +101,6 @@ molecule test
 
 # Test individual steps
 molecule converge  # Just stop after executing the playbook
-molecule login  # Login into the running test instance
+molecule login  # SSH into the running test instance
 molecule destroy  # Destroy everything at the end
 ```
