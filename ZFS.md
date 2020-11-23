@@ -74,6 +74,9 @@ zfs list -t snapshot
 zfs destroy tank/home/home@now
 # List space used by snapshots
 zfs list -o space
+# Move an entire pool:
+zfs snapshot -r sourcepool@moving
+zfs send -R sourcepool@moving | zfs receive -F destpool
 ```
 
 ## Share
