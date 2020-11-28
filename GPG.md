@@ -242,8 +242,9 @@ keybase pgp update
 ## 1.8. Key servers
 
 ```sh
-gpg --send-key 89D4A1B5FD1D730E
-gpg --recv-keys 89D4A1B5FD1D730E
+gpg --send-key FCF51557
+gpg --keyserver pgp.mit.edu --send-key FCF51557
+gpg --keyserver keys.gnupg.net --send-key FCF51557
 ```
 
 ## 1.9. MISC
