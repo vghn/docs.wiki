@@ -29,7 +29,9 @@ gpg --decrypt --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch 
 
 ## New workflow
 
-Set-up working GPG home
+The general idea is to have a primary key, that has only one capability (Certify), with a very strong password, stored offline. This should be only used to generate subkeys, which will have (Sign, Authenticate and Encrypt capabilities), with their own passphrases and expiration dates.
+
+### Set-up working GPG home
 
 ```sh
 export GNUPGHOME=$(mktemp -d)
@@ -40,42 +42,40 @@ pkill gpg-agent
 cp ~/.gnupg/gpg.conf ~/.gnupg/gpg-agent.conf "$GNUPGHOME/"
 ```
 
-Import vgh primary key from the clipboard
+### Primary key
+
+Import vgh primary key
 
 ```sh
 pbpaste | gpg --import
 # OR
 gpg --import
 # paste and type CTRL+D to exit
-```
-
-Trust key (get fingerprint with `gpg --list-keys --fingerprint` and trim spaces)
-
-```sh
+# Trust key (get fingerprint with `gpg --list-keys --fingerprint` and trim spaces)
 echo '835A67B13547439017259E517A903650FCF51557:6:' | gpg --import-ownertrust
 ```
 
-_**Modify as needed (passphrase, subkeys, expiration, etc.) Setting an expiry on a primary key is ineffective for protecting the key from loss - whoever has the primary key can simply extend its expiry period. Revocation certificates are better suited for this purpose. It may be appropriate for your use case to set expiry dates on subkeys.**_
+Change something in the primary key and export it (only passphrase)
 
 ```sh
-gpg --edit-key FCF51557
-```
-
-Export master key
-
-```sh
+gpg --expert --edit-key FCF51557
+# Export primary key
 gpg --armor --export-secret-key FCF51557 | pbcopy
 # OR
 gpg --armor --export-secret-key --output .vgh/.gnupg/FCF51557_master.pem FCF51557
 shred -fu .vgh/.gnupg/FCF51557_master.pem
 ```
 
-Change passphrase (so that the subkey has a new different password)
+### Subkeys
+Add new subkey with a different passphrase, expiration, etc. _**Setting an expiry on a primary key is ineffective for protecting the key from loss - whoever has the primary key can simply extend its expiry period. Revocation certificates are better suited for this purpose. It may be appropriate for your use case to set expiry dates on subkeys.**_
 
 ```sh
-gpg --edit-key FCF51557
-# passwd; quit
+gpg --expert --edit-key FCF51557
+# passwd
+# addkey; (8) RSA (set your own capabilities); (A) Toggle the authenticate capability (so that it reads: Current allowed actions: Sign Encrypt Authenticate); (Q) Finished; Key Size 4096; Valid for 1y;
+# save
 ```
+
 Export only the subkey
 
 ```sh
@@ -84,12 +84,21 @@ gpg --armor --export-secret-subkeys FCF51557 | pbcopy
 gpg --armor --export-secret-subkeys --output .vgh/.gnupg/FCF51557.pem FCF51557
 ```
 
-Clean up
+### Clean up
 
 ```sh
 pkill gpg-agent
 rm -r "$GNUPGHOME" # Make sure it's the temporary one!!!
 unset GNUPGHOME
+```
+
+### Keyring
+
+Delete the old key and import just the new one
+
+```sh
+gpg --delete-secret-and-public-keys FCF51557
+gpg --import .vgh/.gnupg/FCF51557.pem FCF51557
 ```
 
 ## Old Workflow (updated September 4, 2017)
@@ -105,7 +114,7 @@ export GPG_TTY=$(tty)
 
 Make sure we start with a restrictive umask so that files and directories we write from this point forward are only accessible by the root user
 
-```sh
+```sh`
 umask 077
 ```
 
