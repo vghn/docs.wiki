@@ -29,17 +29,13 @@ gpg --decrypt --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch 
 
 ## New workflow
 
-Turn off GPG Agent
-
-```sh
-pkill gpg-agent
-```
-
 Set-up working GPG home
 
 ```sh
 export GNUPGHOME=$(mktemp -d)
 export GPG_TTY=$(tty)
+# Turn off GPG Agent
+pkill gpg-agent
 # Optionally copy the settings
 cp ~/.gnupg/gpg.conf ~/.gnupg/gpg-agent.conf "$GNUPGHOME/"
 ```
@@ -91,9 +87,9 @@ gpg --armor --export-secret-subkeys --output .vgh/.gnupg/FCF51557.pem FCF51557
 Clean up
 
 ```sh
+pkill gpg-agent
 rm -r "$GNUPGHOME" # Make sure it's the temporary one!!!
 export GNUPGHOME=~/.gnupg
-pkill gpg-agent
 ```
 
 ## Old Workflow (updated September 4, 2017)
