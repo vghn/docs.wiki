@@ -93,7 +93,7 @@ gpg --list-secret-keys # should list 'sec#' if the private key is missing
 Clean up
 
 ```sh
-rm -r /tmp/.gnupg
+rm -r "$GNUPGHOME" # Make sure it's the temporary one!!!
 export GNUPGHOME=~/.gnupg
 pkill gpg-agent
 ```
