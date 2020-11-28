@@ -74,20 +74,18 @@ gpg --armor --export-secret-key --output .vgh/.gnupg/FCF51557_master.pem FCF5155
 shred -fu .vgh/.gnupg/FCF51557_master.pem
 ```
 
-Change passphrase on the subkey and export it
+Change passphrase (so that the subkey has a new different password)
+
+```sh
+gpg --edit-key FCF51557
+# passwd; quit
+```
+Export only the subkey
 
 ```sh
 gpg --armor --export-secret-subkeys FCF51557 | pbcopy
 # OR
 gpg --armor --export-secret-subkeys --output .vgh/.gnupg/FCF51557.pem FCF51557
-```
-
-Alternatively, find the keygrip for the master key and remove it
-
-```sh
-gpg2 --list-secret-keys --with-keygrip
-gpg-connect-agent 'DELETE_KEY 35F797A0FD9320373F7672FF9A3043936F44F14F' /bye
-gpg --list-secret-keys # should list 'sec#' if the private key is missing
 ```
 
 Clean up
@@ -265,6 +263,14 @@ unset GNUPGHOME # when finished
 
 ```sh
 gpg --delete-secret-key FCF51557
+```
+
+- Find the keygrip for the master key and remove it
+
+```sh
+gpg2 --list-secret-keys --with-keygrip
+gpg-connect-agent 'DELETE_KEY 35F797A0FD9320373F7672FF9A3043936F44F14F' /bye
+gpg --list-secret-keys # should list 'sec#' if the private key is missing
 ```
 
 - Print private key
