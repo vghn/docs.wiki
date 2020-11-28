@@ -29,6 +29,12 @@ gpg --decrypt --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch 
 
 ## New workflow
 
+Turn off GPG Agent
+
+```sh
+pkill gpg-agent
+```
+
 Set-up working GPG home
 
 ```sh
@@ -53,7 +59,7 @@ Trust key (get fingerprint with `gpg --list-keys --fingerprint` and trim spaces)
 echo '835A67B13547439017259E517A903650FCF51557:6:' | gpg --import-ownertrust
 ```
 
-_**Modify as needed (passphrase, subkeys, expiration, etc)**_
+_**Modify as needed (passphrase, subkeys, expiration, etc.) Setting an expiry on a primary key is ineffective for protecting the key from loss - whoever has the primary key can simply extend its expiry period. Revocation certificates are better suited for this purpose. It may be appropriate for your use case to set expiry dates on subkeys.**_
 
 ```sh
 gpg --edit-key FCF51557
