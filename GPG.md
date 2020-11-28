@@ -89,7 +89,7 @@ Clean up
 ```sh
 pkill gpg-agent
 rm -r "$GNUPGHOME" # Make sure it's the temporary one!!!
-export GNUPGHOME=~/.gnupg
+unset GNUPGHOME
 ```
 
 ## Old Workflow (updated September 4, 2017)
