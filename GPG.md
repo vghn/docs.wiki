@@ -95,6 +95,7 @@ Clean up
 ```sh
 rm -r /tmp/.gnupg
 export GNUPGHOME=~/.gnupg
+pkill gpg-agent
 ```
 
 ## Old Workflow (updated September 4, 2017)
