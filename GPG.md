@@ -32,11 +32,13 @@ gpg --decrypt --passphrase "$(echo "$ENCRYPT_KEY64" | base64 --decode)" --batch 
 Set-up working GPG home
 
 ```sh
-export GNUPGHOME=/tmp/.gnupg
+export GNUPGHOME=$(mktemp -d)
 export GPG_TTY=$(tty)
+# Optionally copy the settings
+cp ~/.gnupg/gpg.conf ~/.gnupg/gpg-agent.conf "$GNUPGHOME/"
 ```
 
-Import vgh primary key from clipboard
+Import vgh primary key from the clipboard
 
 ```sh
 pbpaste | gpg --import
