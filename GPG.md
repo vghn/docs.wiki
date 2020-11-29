@@ -36,8 +36,6 @@ The general idea is to have a primary key, that has only one capability (Certify
 ```sh
 export GNUPGHOME=$(mktemp -d)
 export GPG_TTY=$(tty)
-# Turn off GPG Agent
-pkill gpg-agent
 # Optionally copy the settings
 cp ~/.gnupg/gpg.conf ~/.gnupg/gpg-agent.conf "$GNUPGHOME/"
 ```
@@ -87,7 +85,6 @@ gpg --armor --export-secret-subkeys --output .vgh/.gnupg/FCF51557.pem FCF51557
 ### Clean up
 
 ```sh
-pkill gpg-agent
 rm -r "$GNUPGHOME" # Make sure it's the temporary one!!!
 unset GNUPGHOME
 ```
@@ -99,6 +96,7 @@ Delete the old key and import just the new one
 ```sh
 gpg --delete-secret-and-public-keys FCF51557
 gpg --import .vgh/.gnupg/FCF51557.pem FCF51557
+echo '835A67B13547439017259E517A903650FCF51557:6:' | gpg --import-ownertrust
 ```
 
 ## Old Workflow (updated September 4, 2017)
