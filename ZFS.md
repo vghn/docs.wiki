@@ -1,5 +1,20 @@
 # ZFS
 
+## Pools
+
+```sh
+# Use disk ids (ex. /dev/disk/by-id/scsi-SATA_ST4000VN008-2DR1_ZM40Y3K9)
+ll /dev/disk/by-id/
+# Create a mirrored pool
+sudo zpool create new-pool mirror /dev/disk/by-id/scsi-SATA_ST3000VN000-1HJ1_W73012PP /dev/disk/by-id/scsi-SATA_ST3000VN000-1HJ1_W73036S6
+# Create a RAIDZ-1 pool
+zpool create new-pool raidz /dev/disk/by-id/ /dev/disk/by-id/ /dev/disk/by-id/
+# Check the status of ZFS pools
+sudo zpool status
+# Remove the pool! Beware that this will also remove any files that you have created within the pool!
+sudo zpool destroy new-pool
+```
+
 ## Tunning (<https://pve.proxmox.com/wiki/ZFS:_Tips_and_Tricks>)
 
 ### Warning: Do not set dnodesize on rpool (the zfs boot drive) because GRUB is not able to handle a different size
