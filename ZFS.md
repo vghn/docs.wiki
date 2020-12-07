@@ -6,9 +6,9 @@
 # Use disk ids (ex. /dev/disk/by-id/scsi-SATA_ST4000VN008-2DR1_ZM40Y3K9)
 ll /dev/disk/by-id/
 # Create a mirrored pool
-sudo zpool create new-pool mirror /dev/disk/by-id/scsi-SATA_ST3000VN000-1HJ1_W73012PP /dev/disk/by-id/scsi-SATA_ST3000VN000-1HJ1_W73036S6
+sudo zpool create new-pool mirror /dev/disk/by-id/scsi-SATA_ST3000VN000-111111 /dev/disk/by-id/scsi-SATA_ST3000VN000-222222
 # Create a RAIDZ-1 pool
-zpool create new-pool raidz /dev/disk/by-id/ /dev/disk/by-id/ /dev/disk/by-id/
+sudo zpool create new-pool raidz /dev/disk/by-id/scsi-SATA_ST4000VN008-111111 /dev/disk/by-id/scsi-SATA_ST4000VN008-222222 /dev/disk/by-id/scsi-SATA_ST4000VN008-333333
 # Check the status of ZFS pools
 sudo zpool status
 # Remove the pool! Beware that this will also remove any files that you have created within the pool!
