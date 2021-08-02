@@ -13,4 +13,5 @@
 * [RAID](./RAID)
 * [Samba](./Samba)
 * [Vault](./Vault)
+* [WireGuard](./WireGuard)
 * [ZFS](./ZFS)
