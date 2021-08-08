@@ -14,4 +14,5 @@ sudo systemctl restart wg-quick@wg0
 
 # QR Encode config
 qrencode -t ansiutf8 < /etc/wireguard/wg-client.conf
+sudo bash -c 'qrencode -t ansiutf8 < /etc/wireguard/wg-client.conf'
 ```
