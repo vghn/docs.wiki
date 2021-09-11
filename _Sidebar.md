@@ -11,6 +11,7 @@
 * [NFS](./NFS)
 * [Puppet](./Puppet)
 * [RAID](./RAID)
+* [RClone](./RClone)
 * [Samba](./Samba)
 * [Vault](./Vault)
 * [WireGuard](./WireGuard)
