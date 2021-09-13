@@ -21,4 +21,7 @@ rclone config reconnect Box:
 # WEB GUI
 rclone rcd --rc-web-gui
 rclone rcd --rc-web-gui --rc-addr 192.168.10.10:5572
+
+# Docker
+sudo docker run --rm -it --volume /root/.config/rclone:/config/rclone rclone/rclone:latest about Box:
 ```
