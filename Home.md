@@ -154,3 +154,5 @@ vagrant box prune
 - Extend partition `sudo fdisk -l; sudo growpart /dev/sda 1; sudo resize2fs /dev/sda1`
 - Extend LVM partition `sudo fdisk -l; sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv; sudo resize2fs /dev/ubuntu-vg/ubuntu-lv`
 - Remove Mac generated files: `sudo find . \( -name '._*' -o -name '.DS_Store' \) -type f -delete`
+- Start Chrome with a temporary profile on Windows PowerShell `C:\"Program Files (x86)"\Google\Chrome\Application\chrome.exe --no-default-browser-check --user-data-dir="$(Join-Path $env:TEMP $(New-Guid) | %{ mkdir $_ })" http://www.whatismyip.com/`
+
