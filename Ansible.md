@@ -6,7 +6,7 @@ Ubuntu
 
 ```sh
 # Make sure pip is installed (sshpass is needed for --ask-pass)
-sudo apt install python3-pip sshpass
+sudo apt install python3-pip sshpass acl
 # Install Ansible as user
 python3 -m pip install --user --upgrade ansible
 # Set PATH to include user's private bin
