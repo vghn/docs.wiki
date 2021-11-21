@@ -5,12 +5,15 @@
 Ubuntu
 
 ```sh
-# Make sure pip is installed (sshpass is needed for --ask-pass)
+# Set PATH to include user's private bin
+export PATH="${HOME}/.local/bin:${PATH}"
+# Update system
+sudo apt-get -qy update
+sudo apt-get -qy dist-upgrade
+# Make sure pip is installed (sshpass is needed for --ask-pass and acl is needed for become user permissions)
 sudo apt install python3-pip sshpass acl
 # Install Ansible as user
 python3 -m pip install --user --upgrade pip ansible ansible-lint
-# Set PATH to include user's private bin
-export PATH="${PATH}:${HOME}/.local/bin"
 ```
 
 ## Provision Ansible on node
