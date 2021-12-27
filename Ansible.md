@@ -88,6 +88,10 @@ ansible all -b -a uptime
 # Run locally
 ansible-playbook --connection=local site.yml
 ansible-playbook --connection=local --inventory localhost, site.yml
+
+# Inline Ansible encrypted vars
+echo -n 'letmein' | ansible-vault encrypt_string --stdin-name 'db_password'
+ansible localhost -m debug -a var='db_password' -e "@host_vars/localhost/vars.yml"
 ```
 
 ## Testing
