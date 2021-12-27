@@ -92,6 +92,12 @@ zfs list -o space
 # Move an entire pool:
 zfs snapshot -r sourcepool@moving
 zfs send -R sourcepool@moving | zfs receive -F destpool
+# send snapshot to gzip file
+time zfs send wpool/vm-101-disk-0@autosnap_2021-11-22_18:38:55_frequently | gzip > /mnt/pve/vds/testfile.gz
+# list last snapshot
+zfs list -t snapshot -o name -s creation -r wpool/vm-101-disk-0 | tail -1
+# send last snasphost to gzip file
+time zfs send $(zfs list -t snapshot -o name -s creation -r wpool/vm-101-disk-0 | tail -1) | gzip > /mnt/pve/vds/testfile.gz
 ```
 
 ## Share
