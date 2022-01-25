@@ -39,8 +39,15 @@ sudo df -Th
 ################################################################################
 # Misc
 
-## List information about logical volume
+## Display information about physical volumes
+sudo pvs
+sudo pvdisplay
+## Display information about logical volume
 sudo lvs
+sudo lvdisplay
+## Display information about volume groups
+sudo vgs
+sudo vgdisplay
 
 ## Reattach LVM EBS
 sudo pvscan && sudo vgscan && sudo lvscan
