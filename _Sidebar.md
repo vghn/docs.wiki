@@ -10,6 +10,7 @@
 * [LVM](./LVM)
 * [NFS](./NFS)
 * [NMap](./NMap)
+* [Proxmox](./Proxmox)
 * [Puppet](./Puppet)
 * [RAID](./RAID)
 * [RClone](./RClone)
