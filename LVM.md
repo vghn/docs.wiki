@@ -39,6 +39,9 @@ sudo df -Th
 ################################################################################
 # Misc
 
+## List information about logical volume
+sudo lvs
+
 ## Reattach LVM EBS
 sudo pvscan && sudo vgscan && sudo lvscan
 sudo vgchange -ay data_vg
