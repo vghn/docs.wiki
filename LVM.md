@@ -58,6 +58,13 @@ sudo fdisk -l
 sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
 sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 
+# Create physical volume on disk
+pvcreate /dev/nvme1n1
+# Extend existing volume group on the new disk
+vg extend pve /dev/nvme1n1
+# Extend the `data` thinpool to all available space
+lvm lvextend -l +100%FREE /dev/pve/data
+
 ## Delete volume
 lvremove /dev/$VOLUME_GROUP/$VOLUME_NAME
 
