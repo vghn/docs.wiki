@@ -28,6 +28,12 @@
 set -o nounset -o pipefail -o errexit
 IFS=$'\n\t'
 
+# Or the shorter version
+set -euo pipefail
+
+# Log stdout and stderr to Syslog
+exec 1> >(logger -s -t "$(basename "$0")") 2>&1
+
 # DEFAULTS
 # The path to the source files
 export DUPLICACY_REPOSITORY_PATH="${DUPLICACY_REPOSITORY_PATH:-$HOME}"

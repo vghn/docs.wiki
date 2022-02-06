@@ -98,6 +98,12 @@ time zfs send wpool/vm-101-disk-0@autosnap_2021-11-22_18:38:55_frequently | gzip
 zfs list -t snapshot -o name -s creation -r wpool/vm-101-disk-0 | tail -1
 # send last snasphost to gzip file
 time zfs send $(zfs list -t snapshot -o name -s creation -r wpool/vm-101-disk-0 | tail -1) | gzip > /mnt/pve/vds/testfile.gz
+# send snapshot compressed and encrypted
+zfs send mybook/testzone@20100719-1600 | gzip | openssl enc -aes-256-cbc -a -salt > /storage/temp/testzone.gz.ssl
+# decrypt and decompress snapshot
+openssl enc -d -aes-256-cbc -a -in /storage/temp/testzone.gz.ssl | gunzip | zfs receive mybook/testzone_new
+# send with ssh
+zfs send mybook/testzone@20100719-1600 | ssh testbox zfs receive sandbox/testzone@20100719-1600
 ```
 
 ## Share
@@ -113,7 +119,6 @@ zfs set sharenfs=rw=@192.168.1.11/32 vpool/store
 # Check
 showmount -e 127.0.0.1
 cat /etc/dfs/sharetab
-
 ```
 
 ## Misc
