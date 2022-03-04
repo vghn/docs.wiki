@@ -19,6 +19,8 @@ python3 -m pip install --user --upgrade pip ansible ansible-lint
 ## Provision Ansible on node
 
 ```sh
+# ping host
+ansible mynode -m ping -u myuser --ask-pass
 # become root
 ansible-playbook -u ubuntu --ask-pass --ask-become-pass site.yml --limit mynode
 ansible-playbook -u ubuntu --ask-pass --ask-become-pass playbooks/ansible.yml --limit mynode
