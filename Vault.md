@@ -3,7 +3,7 @@
 ## Docker
 
 ```sh
-docker run --rm -it --cap-add IPC_LOCK -e VAULT_ADDR='https://vault.ghn.me:8200' vault sh
+docker run --rm -it --cap-add IPC_LOCK -e VAULT_ADDR='https://vault.ghn.me' vault sh
 ```
 
 ## Windows
