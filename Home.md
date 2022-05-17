@@ -120,6 +120,16 @@ fio --name=random-write --ioengine=sync --iodepth=4 --rw=randwrite --bs=512k --d
 fio --name=random-write --ioengine=libaio --iodepth=4 --rw=randwrite --bs=512k --direct=0 --size=256m --numjobs=16 --end_fsync=1
 ```
 
+## Check if ports are in use
+
+```sh
+sudo lsof -i -P -n | grep LISTEN
+sudo netstat -tulpn | grep LISTEN
+sudo ss -tulpn | grep LISTEN
+sudo lsof -i:22 ## see a specific port such as 22 ##
+sudo nmap -sTU -O IP-address-Here
+```
+
 ## Vagrant
 
 ```sh
