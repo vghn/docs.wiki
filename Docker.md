@@ -62,6 +62,8 @@ secrets:
 ### SSH
 
 ```sh
+DOCKER_HOST='ssh://user@host' docker ps -a
+
 docker -H ssh://prometheus stack deploy --prune --compose-file ./swarm/prometheus.yml prometheus
 
 docker context create prometheus --docker "host=ssh://prometheus"
